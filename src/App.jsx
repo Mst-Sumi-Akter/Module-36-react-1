@@ -1,10 +1,26 @@
 
-import { hydrateRoot } from 'react-dom/client';
 import './App.css'
 import ToDo from './Todo';
+import Actor from './actor';
+import Singer from './singer';
+import Library from './library';
 
 function App() {
- 
+
+   // const actors = ['Bappa Raj', 'Omar Sunny', 'Salman Shah', 'Jasim', 'Anwar', 'Rajjak'];
+
+  const singers = [
+    { id: 1, name: 'Dr. Mahfuz', age: 68 },
+    { id: 2, name: 'Tahsan', age: 45 },
+    { id: 3, name: 'shuvro Deb', age: 57 }
+  ];
+ const books = [
+    { id: 1, name: 'Physics', price: 250 },
+    { id: 2, name: 'Chemistry', price: 350 },
+    { id: 3, name: 'Math', price: 255 },
+    { id: 4, name: 'Biology', price: 290 },
+  ]
+
  const time = 50;
   return (
    
@@ -12,6 +28,19 @@ function App() {
     <>
       
       <h1>Vite + React</h1>
+
+      
+      <Library books={books}></Library>
+
+
+      {
+        singers.map(singer => <Singer key={singer.id} singer={singer}></Singer>)
+      }
+      {/* 
+      {
+        actors.map(actor => <Actor actor={actor}></Actor>)
+      } */}
+
       <ToDo task='learn react' isDone = {true} time={10}> </ToDo>
       <ToDo task='learn react' isDone = {true} time={20}> </ToDo>
       <ToDo task='learn react' isDone = {false}> </ToDo>
